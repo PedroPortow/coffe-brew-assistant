@@ -1,7 +1,5 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { generatePageMetadata } from '@/lib/seo';
-import type { Locale } from '@/i18n/config';
 import { TimerClient } from './timer-client';
 
 /**
@@ -19,14 +17,21 @@ export async function generateMetadata({ params }: TimerPageProps): Promise<Meta
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'seo' });
 
-  return generatePageMetadata({
-    title: t('timer.title'),
-    description: t('timer.description'),
-    locale: locale as Locale,
-    pathname: '/timer',
-    type: 'website',
-    noIndex: true, // Timer is a dynamic page, don't index
-  });
+  const title = t('timer.title');
+  const description = t('timer.description');
+
+  return {
+    title,
+    description,
+    robots: {
+      index: false, // Timer is a dynamic page, don't index
+      follow: false,
+    },
+    openGraph: {
+      title,
+      description,
+    },
+  };
 }
 
 export default async function TimerPage({ params }: TimerPageProps) {

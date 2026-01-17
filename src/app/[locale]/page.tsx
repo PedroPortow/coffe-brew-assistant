@@ -1,31 +1,18 @@
-import type { Metadata } from 'next';
-import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { setRequestLocale } from 'next-intl/server';
+import { getTranslations } from 'next-intl/server';
 import { BrewConfigurator } from '@/components/brew';
-import { generatePageMetadata, WebsiteSchema, SITE_CONFIG } from '@/lib/seo';
+import { WebsiteSchema, SITE_CONFIG } from '@/lib/seo';
 import type { Locale } from '@/i18n/config';
 
 /**
  * Home Page - Server Component
  * 
  * Renders the main recipe selection and configuration interface.
- * Fully SEO-optimized with metadata, hreflang, and JSON-LD.
+ * Metadata is handled by the layout.
  */
 
 interface HomePageProps {
   params: Promise<{ locale: string }>;
-}
-
-export async function generateMetadata({ params }: HomePageProps): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'seo' });
-
-  return generatePageMetadata({
-    title: t('home.title'),
-    description: t('home.description'),
-    locale: locale as Locale,
-    pathname: '/',
-    type: 'website',
-  });
 }
 
 export default async function HomePage({ params }: HomePageProps) {
@@ -88,11 +75,13 @@ function LanguageSwitcher({ currentLocale }: { currentLocale: string }) {
   };
 
   return (
-    <div className="flex items-center gap-1">
+    <nav aria-label="Language selection" className="flex items-center gap-1">
       {Object.entries(localeLabels).map(([locale, label]) => (
         <a
           key={locale}
           href={`/${locale}`}
+          hrefLang={locale}
+          aria-current={locale === currentLocale ? 'page' : undefined}
           className={`
             text-xs font-mono uppercase px-2 py-1 rounded-sm border transition-colors
             ${locale === currentLocale 
@@ -104,6 +93,6 @@ function LanguageSwitcher({ currentLocale }: { currentLocale: string }) {
           {label}
         </a>
       ))}
-    </div>
+    </nav>
   );
 }

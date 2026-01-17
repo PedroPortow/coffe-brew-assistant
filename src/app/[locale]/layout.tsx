@@ -1,40 +1,63 @@
-import type { Metadata, Viewport } from 'next';
+import type { Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
-import { getMessages, setRequestLocale } from 'next-intl/server';
+import { getMessages, setRequestLocale, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import { inter, jetbrainsMono } from '@/lib/fonts';
 import { locales, type Locale } from '@/i18n/config';
-import '@/styles/globals.css';
 
-export const metadata: Metadata = {
-  title: 'Coffee Flow',
-  description: 'Precision brewing for perfect coffee',
-  manifest: '/manifest.json',
-  appleWebApp: {
-    capable: true,
-    statusBarStyle: 'black-translucent',
-    title: 'Coffee Flow',
-  },
-};
-
-export const viewport: Viewport = {
-  themeColor: '#09090b',
-  width: 'device-width',
-  initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
-};
-
+/**
+ * Generate static params for all locales
+ */
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-interface RootLayoutProps {
+/**
+ * Generate metadata with locale-specific content
+ */
+export async function generateMetadata({ 
+  params 
+}: { 
+  params: Promise<{ locale: string }> 
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'seo' });
+
+  const title = t('home.title');
+  const description = t('home.description');
+
+  // Generate alternate links for hreflang
+  const languages: Record<string, string> = {};
+  for (const loc of locales) {
+    languages[loc] = `https://coffeeflow.app/${loc}`;
+  }
+  languages['x-default'] = 'https://coffeeflow.app/en';
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: `https://coffeeflow.app/${locale}`,
+      languages,
+    },
+    openGraph: {
+      title,
+      description,
+      url: `https://coffeeflow.app/${locale}`,
+      locale: locale === 'pt' ? 'pt_BR' : locale === 'es' ? 'es_ES' : 'en_US',
+    },
+    twitter: {
+      title,
+      description,
+    },
+  };
+}
+
+interface LocaleLayoutProps {
   children: React.ReactNode;
   params: Promise<{ locale: string }>;
 }
 
-export default async function RootLayout({ children, params }: RootLayoutProps) {
+export default async function LocaleLayout({ children, params }: LocaleLayoutProps) {
   const { locale } = await params;
 
   // Validate locale
@@ -49,16 +72,8 @@ export default async function RootLayout({ children, params }: RootLayoutProps) 
   const messages = await getMessages();
 
   return (
-    <html
-      lang={locale}
-      className={`${inter.variable} ${jetbrainsMono.variable}`}
-      suppressHydrationWarning
-    >
-      <body className="min-h-screen bg-app text-primary antialiased scrollbar-dark">
-        <NextIntlClientProvider messages={messages}>
-          {children}
-        </NextIntlClientProvider>
-      </body>
-    </html>
+    <NextIntlClientProvider messages={messages}>
+      {children}
+    </NextIntlClientProvider>
   );
 }

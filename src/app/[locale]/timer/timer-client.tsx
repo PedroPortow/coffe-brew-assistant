@@ -281,19 +281,20 @@ export function TimerClient({ locale }: TimerClientProps) {
               {currentRecipe.steps.map((step, i) => (
                 <motion.div
                   key={step.id}
-                  className={`h-1 flex-1 rounded-full ${
+                  className={`h-1.5 flex-1 rounded-full ${
                     i < currentStepIndex
                       ? 'bg-accent'
                       : i === currentStepIndex
-                      ? 'bg-accent/60'
-                      : 'bg-surface border border-border'
+                      ? 'bg-accent'
+                      : 'bg-border'
                   }`}
                   initial={false}
                   animate={{
                     scale: i === currentStepIndex ? [1, 1.1, 1] : 1,
+                    opacity: i === currentStepIndex ? [0.7, 1, 0.7] : 1,
                   }}
                   transition={{
-                    duration: 2,
+                    duration: 1.5,
                     repeat: i === currentStepIndex ? Infinity : 0,
                   }}
                 />
