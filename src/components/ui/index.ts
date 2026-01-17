@@ -52,3 +52,10 @@ export {
   type BalanceSliderProps,
   type StrengthSliderProps,
 } from './precision-slider';
+
+// Liquid Animation
+export {
+  LiquidBackground,
+  SimpleLiquidBackground,
+  type LiquidBackgroundProps,
+} from './liquid-background';
