@@ -1,0 +1,80 @@
+{
+  "app": {
+    "title": "Coffee Flow",
+    "description": "Preparo de precisao para o cafe perfeito",
+    "tagline": "Domine seu pour-over"
+  },
+  "seo": {
+    "home": {
+      "title": "Coffee Flow - Preparo Pour-Over de Precisao",
+      "description": "Domine a arte do cafe pour-over com temporizadores de preparo de precisao. Inclui metodo Kasuya 4:6, receitas V60 e guia passo a passo."
+    },
+    "timer": {
+      "title": "Temporizador de Preparo",
+      "description": "Temporizador de preparo em tempo real com guia passo a passo para pour-over."
+    },
+    "kasuya": {
+      "title": "Temporizador Metodo Kasuya 4:6",
+      "description": "Tecnica pour-over vencedora do World Brewers Cup de Tetsu Kasuya. Controle docura, acidez e corpo com precisao."
+    },
+    "v60": {
+      "title": "Temporizador V60 Pour Over",
+      "description": "Receita classica de pour-over V60 com tempo preciso e medicoes de agua."
+    }
+  },
+  "home": {
+    "selectRecipe": "Escolher Receita",
+    "coffeeAmount": "Cafe",
+    "waterAmount": "Agua",
+    "ratio": "Proporcao",
+    "time": "Tempo",
+    "startBrew": "Iniciar Preparo",
+    "configure": "Configurar"
+  },
+  "recipes": {
+    "v60Standard": {
+      "name": "V60 Padrao",
+      "description": "Metodo classico de 4 despejos. Equilibrado e confiavel.",
+      "shortDesc": "Equilibrado e confiavel"
+    },
+    "kasuya46": {
+      "name": "Kasuya 4:6",
+      "description": "Metodo premiado de Tetsu Kasuya. Controle total sobre sabor e intensidade.",
+      "shortDesc": "Controle total"
+    },
+    "hoffmann": {
+      "name": "Metodo Hoffmann",
+      "description": "Tecnica de James Hoffmann. Despejo unico, extracao maxima.",
+      "shortDesc": "Extracao maxima"
+    }
+  },
+  "kasuya": {
+    "balance": "Balanco",
+    "strength": "Intensidade",
+    "sweet": "Doce",
+    "balanced": "Equilibrado",
+    "bright": "Acido",
+    "light": "Leve",
+    "medium": "Medio",
+    "strong": "Forte",
+    "firstPhase": "Primeiros 40%",
+    "secondPhase": "Ultimos 60%",
+    "pours": "despejos"
+  },
+  "timer": {
+    "back": "Voltar",
+    "paused": "Pausado",
+    "complete": "Completo",
+    "next": "Proximo",
+    "add": "Adicionar",
+    "target": "Alvo",
+    "totalRemaining": "Tempo Restante",
+    "done": "Pronto!"
+  },
+  "common": {
+    "loading": "Carregando...",
+    "error": "Ocorreu um erro",
+    "grams": "g",
+    "minutes": "min"
+  }
+}

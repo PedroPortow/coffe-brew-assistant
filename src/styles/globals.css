@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ============================================
+       "The Lab" Theme Palette - Coffee Flow PWA
+       ============================================ */
+    
+    /* Background colors */
+    --bg-app: #09090b;        /* Matte Black - main background */
+    --bg-surface: #18181b;    /* Dark Gray - cards, surfaces */
+    
+    /* Text colors */
+    --text-primary: #ffffff;
+    --text-secondary: #a1a1aa;
+    
+    /* Accent */
+    --accent: #ff6b00;        /* International Orange */
+    --accent-foreground: #ffffff;
+    
+    /* Borders */
+    --border-color: #27272a;
+    
+    /* Additional utility colors */
+    --destructive: #ef4444;
+    --destructive-foreground: #ffffff;
+    
+    /* Border radius */
+    --radius: 0.5rem;
+  }
+
+  /* Base styles */
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply antialiased;
+  }
+
+  body {
+    @apply bg-app text-primary font-sans;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+  }
+
+  /* Apply mono font to all numbers and data displays */
+  .font-data,
+  [data-numeric],
+  time,
+  .timer,
+  .metric,
+  .ratio,
+  .temperature,
+  .weight {
+    @apply font-mono;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  /* Utility class for numeric data */
+  .numeric {
+    @apply font-mono;
+    font-variant-numeric: tabular-nums slashed-zero;
+  }
+}
+
+@layer utilities {
+  /* Custom scrollbar for the dark theme */
+  .scrollbar-dark {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-color) transparent;
+  }
+
+  .scrollbar-dark::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .scrollbar-dark::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-dark::-webkit-scrollbar-thumb {
+    background-color: var(--border-color);
+    border-radius: 4px;
+  }
+
+  .scrollbar-dark::-webkit-scrollbar-thumb:hover {
+    background-color: var(--text-secondary);
+  }
+}

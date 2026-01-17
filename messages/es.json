@@ -1,0 +1,80 @@
+{
+  "app": {
+    "title": "Coffee Flow",
+    "description": "Preparacion de precision para el cafe perfecto",
+    "tagline": "Domina tu pour-over"
+  },
+  "seo": {
+    "home": {
+      "title": "Coffee Flow - Preparacion Pour-Over de Precision",
+      "description": "Domina el arte del cafe pour-over con temporizadores de preparacion de precision. Incluye metodo Kasuya 4:6, recetas V60 y guia paso a paso."
+    },
+    "timer": {
+      "title": "Temporizador de Preparacion",
+      "description": "Temporizador de preparacion en tiempo real con guia paso a paso para pour-over."
+    },
+    "kasuya": {
+      "title": "Temporizador Metodo Kasuya 4:6",
+      "description": "Tecnica pour-over ganadora del World Brewers Cup de Tetsu Kasuya. Controla dulzura, acidez y cuerpo con precision."
+    },
+    "v60": {
+      "title": "Temporizador V60 Pour Over",
+      "description": "Receta clasica de pour-over V60 con tiempo preciso y mediciones de agua."
+    }
+  },
+  "home": {
+    "selectRecipe": "Elegir Receta",
+    "coffeeAmount": "Cafe",
+    "waterAmount": "Agua",
+    "ratio": "Proporcion",
+    "time": "Tiempo",
+    "startBrew": "Iniciar Preparacion",
+    "configure": "Configurar"
+  },
+  "recipes": {
+    "v60Standard": {
+      "name": "V60 Estandar",
+      "description": "Metodo clasico de 4 vertidos. Equilibrado y confiable.",
+      "shortDesc": "Equilibrado y confiable"
+    },
+    "kasuya46": {
+      "name": "Kasuya 4:6",
+      "description": "Metodo premiado de Tetsu Kasuya. Control total sobre sabor e intensidad.",
+      "shortDesc": "Control total"
+    },
+    "hoffmann": {
+      "name": "Metodo Hoffmann",
+      "description": "Tecnica de James Hoffmann. Vertido unico, extraccion maxima.",
+      "shortDesc": "Extraccion maxima"
+    }
+  },
+  "kasuya": {
+    "balance": "Balance",
+    "strength": "Intensidad",
+    "sweet": "Dulce",
+    "balanced": "Equilibrado",
+    "bright": "Acido",
+    "light": "Ligero",
+    "medium": "Medio",
+    "strong": "Fuerte",
+    "firstPhase": "Primer 40%",
+    "secondPhase": "Ultimo 60%",
+    "pours": "vertidos"
+  },
+  "timer": {
+    "back": "Volver",
+    "paused": "Pausado",
+    "complete": "Completo",
+    "next": "Siguiente",
+    "add": "Agregar",
+    "target": "Objetivo",
+    "totalRemaining": "Tiempo Restante",
+    "done": "Listo!"
+  },
+  "common": {
+    "loading": "Cargando...",
+    "error": "Ocurrio un error",
+    "grams": "g",
+    "minutes": "min"
+  }
+}

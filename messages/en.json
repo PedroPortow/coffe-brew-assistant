@@ -1,0 +1,80 @@
+{
+  "app": {
+    "title": "Coffee Flow",
+    "description": "Precision brewing for perfect coffee",
+    "tagline": "Master your pour-over"
+  },
+  "seo": {
+    "home": {
+      "title": "Coffee Flow - Precision Pour-Over Brewing",
+      "description": "Master the art of pour-over coffee with precision brewing timers. Features Kasuya 4:6 method, V60 recipes, and step-by-step guidance."
+    },
+    "timer": {
+      "title": "Brew Timer",
+      "description": "Real-time brewing timer with step-by-step pour-over guidance."
+    },
+    "kasuya": {
+      "title": "Kasuya 4:6 Method Timer",
+      "description": "Tetsu Kasuya's World Brewers Cup winning pour-over technique. Control sweetness, acidity, and body with precision."
+    },
+    "v60": {
+      "title": "V60 Pour Over Timer",
+      "description": "Classic V60 pour-over recipe with precise timing and water measurements."
+    }
+  },
+  "home": {
+    "selectRecipe": "Select Recipe",
+    "coffeeAmount": "Coffee",
+    "waterAmount": "Water",
+    "ratio": "Ratio",
+    "time": "Time",
+    "startBrew": "Start Brew",
+    "configure": "Configure"
+  },
+  "recipes": {
+    "v60Standard": {
+      "name": "V60 Standard",
+      "description": "Classic 4-pour method. Balanced and reliable.",
+      "shortDesc": "Balanced & reliable"
+    },
+    "kasuya46": {
+      "name": "Kasuya 4:6",
+      "description": "Tetsu Kasuya's award-winning method. Full control over taste and strength.",
+      "shortDesc": "Full control"
+    },
+    "hoffmann": {
+      "name": "Hoffmann Method",
+      "description": "James Hoffmann's technique. Single pour, maximum extraction.",
+      "shortDesc": "Maximum extraction"
+    }
+  },
+  "kasuya": {
+    "balance": "Balance",
+    "strength": "Strength",
+    "sweet": "Sweet",
+    "balanced": "Balanced",
+    "bright": "Bright",
+    "light": "Light",
+    "medium": "Medium",
+    "strong": "Strong",
+    "firstPhase": "First 40%",
+    "secondPhase": "Last 60%",
+    "pours": "pours"
+  },
+  "timer": {
+    "back": "Back",
+    "paused": "Paused",
+    "complete": "Complete",
+    "next": "Next",
+    "add": "Add",
+    "target": "Target",
+    "totalRemaining": "Total Remaining",
+    "done": "Done!"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "grams": "g",
+    "minutes": "min"
+  }
+}
