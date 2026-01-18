@@ -17,6 +17,7 @@ import { RecipeGrid, type RecipeDefinition } from './recipe-card';
 import {
   calculateStandardV60,
   calculateKasuya46,
+  calculateHoffmann,
   getBalanceLabel,
   getStrengthLabel,
   type BrewMethod,
@@ -188,7 +189,6 @@ export function BrewConfigurator({ locale }: BrewConfiguratorProps) {
       icon: <FlaskConical className="w-8 h-8" />,
       estimatedTime: '3:30',
       difficulty: 'medium',
-      featured: true,
     },
     {
       id: 'v60-standard',
@@ -229,8 +229,8 @@ export function BrewConfigurator({ locale }: BrewConfiguratorProps) {
         ratio,
       });
     } else {
-      // Hoffmann method - use standard for now
-      recipe = calculateStandardV60({
+      // Hoffmann method
+      recipe = calculateHoffmann({
         coffeeGrams,
         ratio,
       });
@@ -248,7 +248,7 @@ export function BrewConfigurator({ locale }: BrewConfiguratorProps) {
       <div className="space-y-8 animate-pulse">
         <div className="h-8 w-32 bg-surface rounded" />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          <div className="h-40 bg-surface rounded-md border border-border md:col-span-2" />
+          <div className="h-40 bg-surface rounded-md border border-border" />
           <div className="h-40 bg-surface rounded-md border border-border" />
           <div className="h-40 bg-surface rounded-md border border-border" />
         </div>

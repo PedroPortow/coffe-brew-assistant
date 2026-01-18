@@ -61,6 +61,13 @@
     "secondPhase": "Ultimos 60%",
     "pours": "despejos"
   },
+  "hoffmann": {
+    "bloom": "Despeje agua, gire suavemente para saturar todo o po uniformemente",
+    "pour1": "Despeje lentamente em circulos concentricos do centro para fora",
+    "pour2": "Complete o despejo para atingir o peso alvo",
+    "swirl": "Gire suavemente o coador para nivelar a cama de cafe",
+    "drawdown": "Aguarde o escoamento completo. Busque uma cama plana."
+  },
   "timer": {
     "back": "Voltar",
     "paused": "Pausado",
@@ -69,7 +76,23 @@
     "add": "Adicionar",
     "target": "Alvo",
     "totalRemaining": "Tempo Restante",
-    "done": "Pronto!"
+    "done": "Pronto!",
+    "step": "Etapa",
+    "overallProgress": "Progresso Geral",
+    "stepTypes": {
+      "bloom": "Hidratar",
+      "pour": "Despejar",
+      "wait": "Aguardar",
+      "swirl": "Girar",
+      "drawdown": "Escoar"
+    },
+    "steps": {
+      "bloom": "Hidratacao",
+      "pour": "Despejo",
+      "drawdown": "Escoamento",
+      "wait": "Aguardar",
+      "swirl": "Girar"
+    }
   },
   "common": {
     "loading": "Carregando...",

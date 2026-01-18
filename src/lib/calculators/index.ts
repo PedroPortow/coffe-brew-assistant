@@ -35,3 +35,9 @@ export {
   KASUYA_PRESETS,
   type Kasuya46Preset,
 } from './kasuya-46';
+
+// Hoffmann Method
+export {
+  calculateHoffmann,
+  type HoffmannOptions,
+} from './hoffmann';

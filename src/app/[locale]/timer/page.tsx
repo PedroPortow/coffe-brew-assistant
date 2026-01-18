@@ -5,8 +5,7 @@ import { TimerClient } from './timer-client';
 /**
  * Timer Page - Server Component Wrapper
  * 
- * Provides SEO metadata for the timer page.
- * The actual timer UI is a client component.
+ * Provides SEO metadata and translations for the timer page.
  */
 
 interface TimerPageProps {
@@ -24,7 +23,7 @@ export async function generateMetadata({ params }: TimerPageProps): Promise<Meta
     title,
     description,
     robots: {
-      index: false, // Timer is a dynamic page, don't index
+      index: false,
       follow: false,
     },
     openGraph: {
@@ -38,5 +37,30 @@ export default async function TimerPage({ params }: TimerPageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
 
-  return <TimerClient locale={locale} />;
+  // Get translations for the timer
+  const t = await getTranslations({ locale, namespace: 'timer' });
+  const tCommon = await getTranslations({ locale, namespace: 'common' });
+
+  const translations = {
+    back: t('back'),
+    paused: t('paused'),
+    complete: t('complete'),
+    next: t('next'),
+    add: t('add'),
+    target: t('target'),
+    totalRemaining: t('totalRemaining'),
+    done: t('done'),
+    step: t('step'),
+    overallProgress: t('overallProgress'),
+    loading: tCommon('loading'),
+    stepTypes: {
+      bloom: t('stepTypes.bloom'),
+      pour: t('stepTypes.pour'),
+      wait: t('stepTypes.wait'),
+      swirl: t('stepTypes.swirl'),
+      drawdown: t('stepTypes.drawdown'),
+    },
+  };
+
+  return <TimerClient locale={locale} translations={translations} />;
 }

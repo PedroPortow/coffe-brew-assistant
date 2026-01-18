@@ -17,7 +17,6 @@ export interface RecipeDefinition {
   icon: React.ReactNode;
   estimatedTime: string;
   difficulty: 'easy' | 'medium' | 'advanced';
-  featured?: boolean;
 }
 
 export interface RecipeCardProps {
@@ -47,7 +46,6 @@ export function RecipeCard({
       className={cn(
         'relative cursor-pointer transition-all duration-200',
         selected && 'border-accent bg-accent/5',
-        recipe.featured && 'md:col-span-2',
         className
       )}
     >
@@ -82,13 +80,6 @@ export function RecipeCard({
           {recipe.difficulty}
         </span>
       </div>
-
-      {/* Full description on hover/focus - shown on larger cards */}
-      {recipe.featured && (
-        <p className="hidden md:block mt-4 text-sm text-secondary/80 border-t border-border pt-4">
-          {recipe.description}
-        </p>
-      )}
     </Card>
   );
 }

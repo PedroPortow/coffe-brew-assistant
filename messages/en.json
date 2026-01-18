@@ -61,6 +61,13 @@
     "secondPhase": "Last 60%",
     "pours": "pours"
   },
+  "hoffmann": {
+    "bloom": "Pour water, swirl gently to saturate all grounds evenly",
+    "pour1": "Pour slowly in concentric circles from center outward",
+    "pour2": "Complete the pour to reach target weight",
+    "swirl": "Gently swirl the brewer to flatten the coffee bed",
+    "drawdown": "Wait for complete drawdown. Aim for flat bed."
+  },
   "timer": {
     "back": "Back",
     "paused": "Paused",
@@ -69,7 +76,23 @@
     "add": "Add",
     "target": "Target",
     "totalRemaining": "Total Remaining",
-    "done": "Done!"
+    "done": "Done!",
+    "step": "Step",
+    "overallProgress": "Overall Progress",
+    "stepTypes": {
+      "bloom": "Bloom",
+      "pour": "Pour",
+      "wait": "Wait",
+      "swirl": "Swirl",
+      "drawdown": "Drawdown"
+    },
+    "steps": {
+      "bloom": "Bloom",
+      "pour": "Pour",
+      "drawdown": "Drawdown",
+      "wait": "Wait",
+      "swirl": "Swirl"
+    }
   },
   "common": {
     "loading": "Loading...",

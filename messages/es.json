@@ -61,6 +61,13 @@
     "secondPhase": "Ultimo 60%",
     "pours": "vertidos"
   },
+  "hoffmann": {
+    "bloom": "Vierta agua, gire suavemente para saturar todo el cafe uniformemente",
+    "pour1": "Vierta lentamente en circulos concentricos desde el centro hacia afuera",
+    "pour2": "Complete el vertido para alcanzar el peso objetivo",
+    "swirl": "Gire suavemente el gotero para nivelar la cama de cafe",
+    "drawdown": "Espere el escurrido completo. Busque una cama plana."
+  },
   "timer": {
     "back": "Volver",
     "paused": "Pausado",
@@ -69,7 +76,23 @@
     "add": "Agregar",
     "target": "Objetivo",
     "totalRemaining": "Tiempo Restante",
-    "done": "Listo!"
+    "done": "Listo!",
+    "step": "Paso",
+    "overallProgress": "Progreso General",
+    "stepTypes": {
+      "bloom": "Hidratar",
+      "pour": "Verter",
+      "wait": "Esperar",
+      "swirl": "Girar",
+      "drawdown": "Escurrir"
+    },
+    "steps": {
+      "bloom": "Hidratacion",
+      "pour": "Vertido",
+      "drawdown": "Escurrido",
+      "wait": "Esperar",
+      "swirl": "Girar"
+    }
   },
   "common": {
     "loading": "Cargando...",

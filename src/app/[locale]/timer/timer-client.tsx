@@ -22,6 +22,30 @@ import type { Locale } from '@/i18n/config';
 import { Pause, Play, RotateCcw, SkipForward, ChevronLeft } from 'lucide-react';
 
 /**
+ * Timer translations interface
+ */
+interface TimerTranslations {
+  back: string;
+  paused: string;
+  complete: string;
+  next: string;
+  add: string;
+  target: string;
+  totalRemaining: string;
+  done: string;
+  step: string;
+  overallProgress: string;
+  loading: string;
+  stepTypes: {
+    bloom: string;
+    pour: string;
+    wait: string;
+    swirl: string;
+    drawdown: string;
+  };
+}
+
+/**
  * Timer Client Component
  * 
  * Displays the active brewing timer with step-by-step guidance.
@@ -30,9 +54,10 @@ import { Pause, Play, RotateCcw, SkipForward, ChevronLeft } from 'lucide-react';
 
 interface TimerClientProps {
   locale: string;
+  translations: TimerTranslations;
 }
 
-export function TimerClient({ locale }: TimerClientProps) {
+export function TimerClient({ locale, translations: t }: TimerClientProps) {
   const router = useRouter();
 
   // Store state
@@ -75,11 +100,23 @@ export function TimerClient({ locale }: TimerClientProps) {
     router.push(`/${locale}`);
   };
 
+  // Translate step type
+  const getStepTypeLabel = (type: string): string => {
+    const typeMap: Record<string, string> = {
+      bloom: t.stepTypes.bloom,
+      pour: t.stepTypes.pour,
+      wait: t.stepTypes.wait,
+      swirl: t.stepTypes.swirl,
+      drawdown: t.stepTypes.drawdown,
+    };
+    return typeMap[type] || type;
+  };
+
   if (!currentRecipe || !currentStep) {
     return (
       <div className="min-h-screen bg-app flex items-center justify-center">
         <div className="animate-pulse">
-          <p className="text-secondary font-mono">Loading...</p>
+          <p className="text-secondary font-mono">{t.loading}</p>
         </div>
       </div>
     );
@@ -114,7 +151,7 @@ export function TimerClient({ locale }: TimerClientProps) {
               className="flex items-center gap-2 text-secondary hover:text-primary transition-colors"
             >
               <ChevronLeft className="w-5 h-5" />
-              <span className="text-sm">Back</span>
+              <span className="text-sm">{t.back}</span>
             </button>
             
             <h1 className="text-lg font-medium text-center flex-1">
@@ -138,7 +175,7 @@ export function TimerClient({ locale }: TimerClientProps) {
                 exit={{ opacity: 0, y: -10 }}
                 className="mb-4 px-3 py-1 rounded-full bg-accent/20 text-accent text-xs font-mono uppercase"
               >
-                Paused
+                {t.paused}
               </motion.div>
             )}
             {isFinished && (
@@ -147,7 +184,7 @@ export function TimerClient({ locale }: TimerClientProps) {
                 animate={{ opacity: 1, scale: 1 }}
                 className="mb-4 px-3 py-1 rounded-full bg-green-500/20 text-green-400 text-xs font-mono uppercase"
               >
-                Complete
+                {t.complete}
               </motion.div>
             )}
           </AnimatePresence>
@@ -173,7 +210,7 @@ export function TimerClient({ locale }: TimerClientProps) {
                   animate={{ opacity: 1, y: 0 }}
                   className="text-sm uppercase tracking-wider text-accent mb-2 font-mono"
                 >
-                  {currentStep.type}
+                  {getStepTypeLabel(currentStep.type)}
                 </motion.p>
                 
                 {/* Step Label */}
@@ -216,7 +253,7 @@ export function TimerClient({ locale }: TimerClientProps) {
                     <NumberDisplay
                       value={currentStep.waterGrams}
                       unit="g"
-                      label="Add"
+                      label={t.add}
                       size="lg"
                       variant="accent"
                       className="drop-shadow-lg"
@@ -224,7 +261,7 @@ export function TimerClient({ locale }: TimerClientProps) {
                     <NumberDisplay
                       value={currentStep.cumulativeWater}
                       unit="g"
-                      label="Target"
+                      label={t.target}
                       size="lg"
                       className="drop-shadow-lg"
                     />
@@ -262,7 +299,7 @@ export function TimerClient({ locale }: TimerClientProps) {
               />
             </div>
             <div className="flex justify-between mt-2 text-xs text-secondary font-mono">
-              <span>Step {currentStepIndex + 1}</span>
+              <span>{t.step} {currentStepIndex + 1}</span>
               <span>{Math.round(stepProgress * 100)}%</span>
             </div>
           </div>
@@ -271,7 +308,7 @@ export function TimerClient({ locale }: TimerClientProps) {
           <div className="w-full max-w-md mb-6">
             <div className="flex justify-between items-center mb-2">
               <span className="text-xs uppercase tracking-wider text-secondary">
-                Overall Progress
+                {t.overallProgress}
               </span>
               <span className="text-xs font-mono text-accent">
                 {Math.round(overallProgress * 100)}%
@@ -315,7 +352,7 @@ export function TimerClient({ locale }: TimerClientProps) {
                   <CardContent className="flex items-center justify-between py-3 px-4">
                     <div className="text-left">
                       <p className="text-xs text-secondary uppercase tracking-wider">
-                        Next
+                        {t.next}
                       </p>
                       <p className="text-sm text-primary">{upcomingStep.label}</p>
                     </div>
@@ -333,7 +370,7 @@ export function TimerClient({ locale }: TimerClientProps) {
           {/* Total Time Remaining */}
           <div className="text-center">
             <p className="text-xs uppercase tracking-wider text-secondary mb-1">
-              Total Remaining
+              {t.totalRemaining}
             </p>
             <TimeDisplay seconds={totalRemainingSeconds} size="md" variant="muted" />
           </div>
@@ -404,7 +441,7 @@ export function TimerClient({ locale }: TimerClientProps) {
                   onClick={handleReset}
                   className="px-12"
                 >
-                  Done!
+                  {t.done}
                 </BigButton>
               </motion.div>
             )}
