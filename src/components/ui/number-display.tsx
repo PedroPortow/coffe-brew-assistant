@@ -55,13 +55,13 @@ export interface NumberDisplayProps
 
 const NumberDisplay = React.forwardRef<HTMLDivElement, NumberDisplayProps>(
   ({ className, size, variant, value, unit, label, ...props }, ref) => (
-    <div ref={ref} className={cn('flex flex-col', className)} {...props}>
+    <div ref={ref} className={cn('flex flex-col items-center', className)} {...props}>
       {label && (
         <span className="text-xs uppercase tracking-wider text-secondary mb-1">
           {label}
         </span>
       )}
-      <div className="flex items-baseline gap-1">
+      <div className="flex items-baseline justify-center gap-1">
         <span className={cn(numberDisplayVariants({ size, variant }))}>
           {value}
         </span>
